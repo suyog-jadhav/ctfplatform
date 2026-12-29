@@ -20,3 +20,4 @@ export class LmsController {
     return { ok: true, courseId, userId };
   }
 }
+

@@ -35,3 +35,4 @@ export class CommunityController {
     return { ok: true, proposalId, status: body.decision };
   }
 }
+

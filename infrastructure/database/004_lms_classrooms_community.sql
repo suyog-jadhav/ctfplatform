@@ -71,3 +71,4 @@ CREATE TABLE IF NOT EXISTS challenge_reviews (
   comments TEXT,
   reviewed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
