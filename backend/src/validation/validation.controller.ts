@@ -1,23 +1,22 @@
 import { Body, Controller, HttpException, HttpStatus, Post } from '@nestjs/common';
 import * as crypto from 'node:crypto';
-
-const EXPECTED_FLAGS: Record<string, string> = {
-  'linux-privesc-01': 'FLAG{local_first_lab_verified}',
-  'lab-001': 'FLAG{hello_container_001}',
-  'lab-002': 'FLAG{kali_station_002}',
-  'lab-003': 'FLAG{web_exploitation_003}',
-  'lab-004': 'FLAG{internal_network_004}',
-  'lab-005': 'FLAG{linux_privesc_005}',
-  'lab-006': 'FLAG{multi_service_ctf_006}',
-};
+import { DatabaseService } from '../common/database.service';
+import { LabsService } from '../labs/labs.service';
 
 const attemptTimestamps = new Map<string, number[]>();
 
 @Controller('validation')
 export class ValidationController {
+  constructor(
+    private readonly labsService: LabsService,
+    private readonly db: DatabaseService
+  ) {}
+
   @Post('submit')
-  submit(@Body() body: { userId?: string; labId?: string; flag?: string }) {
-    const key = `${body.userId ?? 'anon'}:${body.labId ?? 'unknown'}`;
+  async submit(@Body() body: { userId?: string; labId?: string; flag?: string }) {
+    const userId = body.userId ?? 'anon';
+    const labId = body.labId ?? 'unknown';
+    const key = `${userId}:${labId}`;
     const now = Date.now();
     const recent = (attemptTimestamps.get(key) ?? []).filter((t) => now - t < 60_000);
     if (recent.length >= 5) {
@@ -26,13 +25,26 @@ export class ValidationController {
     recent.push(now);
     attemptTimestamps.set(key, recent);
 
-    const expected = body.labId ? EXPECTED_FLAGS[body.labId] : undefined;
+    const expected = body.labId ? await this.labsService.getExpectedFlag(body.labId) : null;
     let correct = false;
     if (expected && typeof body.flag === 'string') {
       const a = Buffer.from(body.flag);
       const b = Buffer.from(expected);
       correct = a.length === b.length && crypto.timingSafeEqual(a, b);
     }
+
+    await this.db.query(
+      `INSERT INTO submissions (user_id, lab_id, submitted_flag, correct) VALUES ($1, $2, $3, $4)`,
+      [userId, labId, body.flag ? '[REDACTED]' : '', correct]
+    ).catch(() => {});
+
+    if (correct) {
+      await this.db.query(
+        `INSERT INTO solves (user_id, lab_id, event_id, points_awarded) VALUES ($1, $2, 'global', 100) ON CONFLICT DO NOTHING`,
+        [userId, labId]
+      ).catch(() => {});
+    }
+
     return {
       labId: body.labId,
       correct,
