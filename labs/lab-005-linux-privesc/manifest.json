@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "lab": {
+    "id": "lab-005",
+    "name": "Linux Privilege Escalation",
+    "version": "1.0.0",
+    "description": "Controlled privilege escalation exercise starting as non-root user student."
+  },
+  "runtime": {
+    "engine": "docker",
+    "startup_timeout": 60,
+    "session_timeout": 1800
+  },
+  "containers": [
+    {
+      "name": "target",
+      "image": "lab-platform/lab-005-privesc@sha256:placeholder",
+      "role": "target",
+      "access": "terminal",
+      "resources": {
+        "memory": "256m",
+        "cpus": 0.5,
+        "pids_limit": 64
+      }
+    }
+  ],
+  "network": {
+    "isolation": true,
+    "internet_access": false
+  },
+  "validation": {
+    "type": "cloud"
+  }
+}
+

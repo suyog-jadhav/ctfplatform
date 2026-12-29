@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "lab": {
+    "id": "lab-001",
+    "name": "Hello Container",
+    "version": "1.0.0",
+    "description": "Single Ubuntu-based container for basic Linux exercises, flag submission, and reset/cleanup testing."
+  },
+  "runtime": {
+    "engine": "docker",
+    "startup_timeout": 60,
+    "session_timeout": 1800
+  },
+  "containers": [
+    {
+      "name": "target",
+      "image": "lab-platform/lab-001@sha256:placeholder",
+      "role": "target",
+      "access": "terminal",
+      "resources": {
+        "memory": "256m",
+        "cpus": 0.5,
+        "pids_limit": 64
+      }
+    }
+  ],
+  "network": {
+    "isolation": true,
+    "internet_access": false
+  },
+  "validation": {
+    "type": "cloud"
+  }
+}
+

@@ -1,0 +1,17 @@
+appId: com.labplatform.desktop
+productName: Lab Execution Platform
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Development
+win:
+  target:
+    - nsis
+

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "lab": {
+    "id": "lab-004",
+    "name": "Internal Network",
+    "version": "1.0.0",
+    "description": "Multi-container isolated network (10.10.40.0/24) with Kali attacker, web server, and internal database."
+  },
+  "runtime": {
+    "engine": "docker",
+    "startup_timeout": 120,
+    "session_timeout": 3600
+  },
+  "containers": [
+    {
+      "name": "kali",
+      "image": "lab-platform/lab-002-kali@sha256:placeholder",
+      "role": "attacker",
+      "access": "terminal",
+      "ipv4_address": "10.10.40.5",
+      "resources": { "memory": "1024m", "cpus": 1.0, "pids_limit": 128 }
+    },
+    {
+      "name": "web",
+      "image": "nginx:1.27-alpine@sha256:placeholder",
+      "role": "service",
+      "access": "service",
+      "ipv4_address": "10.10.40.10",
+      "ports": [{ "container": 80, "protocol": "tcp" }],
+      "resources": { "memory": "256m", "cpus": 0.5, "pids_limit": 64 }
+    },
+    {
+      "name": "db",
+      "image": "postgres:16-alpine@sha256:placeholder",
+      "role": "target",
+      "access": "service",
+      "ipv4_address": "10.10.40.20",
+      "resources": { "memory": "512m", "cpus": 0.5, "pids_limit": 64 }
+    }
+  ],
+  "network": {
+    "isolation": true,
+    "internet_access": false,
+    "subnet": "10.10.40.0/24"
+  },
+  "validation": {
+    "type": "cloud"
+  }
+}
+

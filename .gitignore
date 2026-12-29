@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-electron/
+release/
+agent/bin/
+labs/smarthome-boot2root/
+*.log
+.DS_Store

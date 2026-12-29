@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "lab": {
+    "id": "lab-002",
+    "name": "Kali Attack Station",
+    "version": "1.0.0",
+    "description": "Custom Kali Linux container with nmap, curl, python3, and iproute2, plus a persistent /workspace mount."
+  },
+  "runtime": {
+    "engine": "docker",
+    "startup_timeout": 120,
+    "session_timeout": 3600
+  },
+  "containers": [
+    {
+      "name": "kali",
+      "image": "lab-platform/lab-002-kali@sha256:placeholder",
+      "role": "attacker",
+      "access": "terminal",
+      "resources": {
+        "memory": "1024m",
+        "cpus": 1.0,
+        "pids_limit": 128
+      }
+    }
+  ],
+  "network": {
+    "isolation": true,
+    "internet_access": false
+  },
+  "validation": {
+    "type": "cloud"
+  }
+}
+

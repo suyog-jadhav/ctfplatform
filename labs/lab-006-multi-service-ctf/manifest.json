@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "lab": {
+    "id": "lab-006",
+    "name": "Multi-Service CTF",
+    "version": "1.0.0",
+    "description": "Hybrid CTF environment with Kali attacker, vulnerable web server, and internal database on 10.10.60.0/24."
+  },
+  "runtime": {
+    "engine": "docker",
+    "startup_timeout": 120,
+    "session_timeout": 3600
+  },
+  "containers": [
+    {
+      "name": "kali",
+      "image": "lab-platform/lab-002-kali@sha256:placeholder",
+      "role": "attacker",
+      "access": "terminal",
+      "ipv4_address": "10.10.60.5",
+      "resources": { "memory": "1024m", "cpus": 1.0, "pids_limit": 128 }
+    },
+    {
+      "name": "web",
+      "image": "bkimminich/juice-shop@sha256:placeholder",
+      "role": "service",
+      "access": "service",
+      "ipv4_address": "10.10.60.10",
+      "ports": [{ "container": 3000, "protocol": "tcp" }],
+      "resources": { "memory": "1024m", "cpus": 1.0, "pids_limit": 128 }
+    },
+    {
+      "name": "db",
+      "image": "postgres:16-alpine@sha256:placeholder",
+      "role": "service",
+      "access": "service",
+      "ipv4_address": "10.10.60.20",
+      "resources": { "memory": "512m", "cpus": 0.5, "pids_limit": 64 }
+    }
+  ],
+  "network": {
+    "isolation": true,
+    "internet_access": false,
+    "subnet": "10.10.60.0/24"
+  },
+  "validation": {
+    "type": "cloud"
+  }
+}
+
