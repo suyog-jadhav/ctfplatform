@@ -20,3 +20,4 @@ describe('ValidationController', () => {
     assert.equal(badRes.correct, false);
   });
 });
+

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes } from 'react-router-dom';
 import type { AuthSession, DesktopAPI, LabSummary, SystemCapabilities } from '@lab-platform/shared-types';
 import { TerminalWorkspace } from './components/TerminalWorkspace';
+import { AdminPage } from './pages/AdminPage';
 import { EventsPage } from './pages/EventsPage';
 import { LabWorkspace } from './pages/LabWorkspace';
 
@@ -17,6 +18,7 @@ const NAV_ITEMS = [
   { to: '/my-labs', label: 'My Labs' },
   { to: '/terminal', label: 'Terminal' },
   { to: '/events', label: 'CTF Events' },
+  { to: '/admin', label: 'Admin' },
   { to: '/progress', label: 'Progress' },
   { to: '/settings', label: 'Settings' },
 ];
@@ -167,6 +169,7 @@ export default function App() {
           />
           <Route path="/workspace/:labId" element={<LabWorkspace />} />
           <Route path="/events" element={<EventsPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/progress" element={<h1 className="text-xl font-semibold">Progress</h1>} />
           <Route
             path="/settings"
